@@ -252,7 +252,10 @@
                         </div>
                     </div>
 
-                    <button type="submit" class="login-button">Log in</button>
+                    <a href="{{ route('admin.dashboard') }}">
+    <button type="button" class="login-button">Log in</button>
+</a>
+
                 </form>
             </div>
         </div>

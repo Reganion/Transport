@@ -87,19 +87,22 @@
             margin-bottom: 10px;
         }
         
-        .sidebar-sectionn {
-            margin-top: 67px;
-            margin-bottom: 25px;
-            padding: 0 20px;
-        }
-        
-        .sidebar-sectionn h4 {
-            font-size: 12px;
-            color: var(--light-text);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 10px;
-        }
+     .sidebar-sectionn {
+    position: absolute;   /* position it relative to sidebar */
+    bottom: 25px;         /* stick 25px above bottom */
+    left: 0;
+    width: 100%;          /* span full sidebar width */
+    padding: 0 20px;
+}
+
+.sidebar-sectionn h4 {
+    font-size: 12px;
+    color: var(--light-text);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
         
         .sidebar-menu {
             list-style: none;
@@ -315,11 +318,22 @@
             gap: 15px;
         }
         
-        .notification-icon, .history-icon {
+            .history-icon {
             width: 35.24px;
             height: 35.24px;
         }
-        
+        .notification-icon {
+    width: 35.24px;
+    height: 35.24px;
+  cursor: pointer;
+    background-size: cover;
+    background-position: center;
+    transition: 0.3s;
+}
+
+.notification-icon:hover {
+    background-image: url("{{ asset('../images/notify.png') }}"); /* image when hover */
+}
         /* Mobile Responsiveness */
         @media (max-width: 1024px) {
             .stats-cards {
@@ -417,46 +431,7 @@
         <i class="fas fa-bars"></i>
     </div>
     
-    <div class="sidebar">
-        <div class="logo">
-            <img src="{{ asset('images/expresslogo.png') }}" alt="Express Logistic">
-        </div>
-        
-        <div class="sidebar-section">
-            <h4>Overview</h4>
-            <ul class="sidebar-menu">
-                <li class="active">
-                    <img src="{{ asset('images/dashboardicon.png') }}" alt="Dashboard Icon" style="width:20px; height:20px; margin-right:8px; vertical-align:middle;">
-                    Dashboard
-                </li>
-            </ul>
-        </div>
-        
-        <div class="sidebar-section">
-            <h4>Management</h4>
-            <ul class="sidebar-menu">
-                <li> <img src="{{ asset('images/apartmenticon.png') }}" alt="Dashboard Icon" style="width:20px; height:20px; margin-right:8px; vertical-align:middle;"> Companies</li>
-                <li> <img src="{{ asset('images/truckicon.png') }}" alt="Dashboard Icon" style="width:20px; height:20px; margin-right:8px; vertical-align:middle;"> Truckers</li>
-            </ul>
-        </div>
-        
-        <div class="sidebar-section">
-            <h4>Trips</h4>
-            <ul class="sidebar-menu">
-                <li> <img src="{{ asset('images/tripicon.png') }}" alt="Dashboard Icon" style="width:20px; height:20px; margin-right:8px; vertical-align:middle;"> Trip List</li>
-                <li> <img src="{{ asset('images/pendingicon.png') }}" alt="Dashboard Icon" style="width:20px; height:20px; margin-right:8px; vertical-align:middle;"> Pending Trips</li>
-                <li> <img src="{{ asset('images/completedicon.png') }}" alt="Dashboard Icon" style="width:20px; height:20px; margin-right:8px; vertical-align:middle;"> Completed Trips</li>
-                <li> <img src="{{ asset('images/cancelicon.png') }}" alt="Dashboard Icon" style="width:20px; height:20px; margin-right:8px; vertical-align:middle;"> Archive Trips</li>
-            </ul>
-        </div>
-        
-        <div class="sidebar-sectionn">
-            <h4>Settings</h4>
-            <ul class="sidebar-menu">
-                <li class="logout"><i class="fa-solid fa-right-from-bracket"></i> Log out</li>
-            </ul>
-        </div>
-    </div>
+@include('AdminSidebar.dashboardsidebar  ')
 
     <div class="main-content">
         <div class="top-icons">

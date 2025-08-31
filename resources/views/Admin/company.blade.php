@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard</title>
+    <title>Companies</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <style>
         :root {
@@ -87,19 +87,22 @@
             margin-bottom: 10px;
         }
         
-        .sidebar-sectionn {
-            margin-top: 67px;
-            margin-bottom: 25px;
-            padding: 0 20px;
-        }
-        
-        .sidebar-sectionn h4 {
-            font-size: 12px;
-            color: var(--light-text);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 10px;
-        }
+       .sidebar-sectionn {
+    position: absolute;   /* position it relative to sidebar */
+    bottom: 25px;         /* stick 25px above bottom */
+    left: 0;
+    width: 100%;          /* span full sidebar width */
+    padding: 0 20px;
+}
+
+.sidebar-sectionn h4 {
+    font-size: 12px;
+    color: var(--light-text);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
         
         .sidebar-menu {
             list-style: none;
@@ -315,11 +318,147 @@
             gap: 15px;
         }
         
-        .notification-icon, .history-icon {
-            width: 35.24px;
-            height: 35.24px;
-        }
-        
+               .notification-icon {
+    width: 35.24px;
+    height: 35.24px;
+  cursor: pointer;
+    background-size: cover;
+    background-position: center;
+    transition: 0.3s;
+}
+
+.notification-icon:hover {
+    background-image: url("{{ asset('../images/notify.png') }}"); /* image when hover */
+}
+       /* Companies Header */
+.companies-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.search-box {
+    flex: 1;
+    max-width: 400px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+/* Add Company Button */
+.add-btn {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.add-btn:hover {
+    opacity: 0.9;
+}
+
+/* Table */
+.table-wrapper {
+    overflow-x: auto;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.companies-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 10px; /* <-- adds margin-bottom effect for rows */
+    font-family: 'Poppins', sans-serif;
+}
+
+.companies-table thead tr {
+    background: #0a3360;
+    color: white;
+}
+
+.companies-table th,
+.companies-table td {
+    padding: 12px;
+    text-align: left;
+}
+
+.companies-table tbody tr {
+    background: #f9f9f9;
+    border-radius: 8px;
+    transition: 0.2s;
+}
+
+.companies-table tbody tr:hover {
+    background: #f1f5ff;
+}
+
+/* Action Buttons */
+.action-buttons {
+    text-align: center;
+}
+
+.btn {
+    border: none;
+    padding: 6px 10px;
+    border-radius: 4px;
+    color: white;
+    margin: 0 3px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.btn.view {
+    background: #007bff;
+}
+.btn.edit {
+    background: #ffc107;
+}
+.btn.delete {
+    background: #dc3545;
+}
+
+/* Pagination */
+.pagination {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+    gap: 10px;
+    align-items: center;
+}
+
+.pagination button {
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background: #f5f5f5;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.pagination button.active {
+    background: #0a3360;
+    color: white;
+}
+
+.pagination button:hover:not(.active):not(:disabled) {
+    background: #ddd;
+}
+
+.pagination button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+} 
         /* Mobile Responsiveness */
         @media (max-width: 1024px) {
             .stats-cards {
@@ -417,129 +556,76 @@
         <i class="fas fa-bars"></i>
     </div>
     
-    <div class="sidebar">
-        <div class="logo">
-            <img src="{{ asset('images/expresslogo.png') }}" alt="Express Logistic">
+@include('AdminSidebar.companysidebar')
+
+<div class="main-content">
+    <div class="top-icons">
+        <div class="notification-icon">
+            <img src="{{ asset('images/notity.png') }}" alt="Notification Icon">
         </div>
-        
-        <div class="sidebar-section">
-            <h4>Overview</h4>
-            <ul class="sidebar-menu">
-                <li class="active">
-                    <img src="{{ asset('images/dashboardicon.png') }}" alt="Dashboard Icon" style="width:20px; height:20px; margin-right:8px; vertical-align:middle;">
-                    Dashboard
-                </li>
-            </ul>
-        </div>
-        
-        <div class="sidebar-section">
-            <h4>Management</h4>
-            <ul class="sidebar-menu">
-                <li> <img src="{{ asset('images/apartmenticon.png') }}" alt="Dashboard Icon" style="width:20px; height:20px; margin-right:8px; vertical-align:middle;"> Companies</li>
-                <li> <img src="{{ asset('images/truckicon.png') }}" alt="Dashboard Icon" style="width:20px; height:20px; margin-right:8px; vertical-align:middle;"> Truckers</li>
-            </ul>
-        </div>
-        
-        <div class="sidebar-section">
-            <h4>Trips</h4>
-            <ul class="sidebar-menu">
-                <li> <img src="{{ asset('images/tripicon.png') }}" alt="Dashboard Icon" style="width:20px; height:20px; margin-right:8px; vertical-align:middle;"> Trip List</li>
-                <li> <img src="{{ asset('images/pendingicon.png') }}" alt="Dashboard Icon" style="width:20px; height:20px; margin-right:8px; vertical-align:middle;"> Pending Trips</li>
-                <li> <img src="{{ asset('images/completedicon.png') }}" alt="Dashboard Icon" style="width:20px; height:20px; margin-right:8px; vertical-align:middle;"> Completed Trips</li>
-                <li> <img src="{{ asset('images/cancelicon.png') }}" alt="Dashboard Icon" style="width:20px; height:20px; margin-right:8px; vertical-align:middle;"> Archive Trips</li>
-            </ul>
-        </div>
-        
-        <div class="sidebar-sectionn">
-            <h4>Settings</h4>
-            <ul class="sidebar-menu">
-                <li class="logout"><i class="fa-solid fa-right-from-bracket"></i> Log out</li>
-            </ul>
+        <div class="history-icon">
+            <img src="{{ asset('images/history.png') }}" alt="History Icon">
         </div>
     </div>
 
-    <div class="main-content">
-        <div class="top-icons">
-            <div class="notification-icon">
-                <img src="{{ asset('images/notity.png') }}" alt="Notification Icon">
-            </div>
-            <div class="history-icon">
-                <img src="{{ asset('images/history.png') }}" alt="History Icon">
-            </div>
+    <h1 class="page-title">Companies</h1>
+
+    <!-- Search & Add Button -->
+    <div class="companies-header">
+        <div class="search-box">
+            <input type="text" placeholder="🔍 Search Company...">
         </div>
-        
-        <h1 class="page-title">Dashboard</h1>
-        
-        <div class="stats-cards">
-            <div class="stat-card">
-                <div class="stat-header">
-                    <div class="stat-icon">
-                        <img src="{{ asset('images/deliveryicon.png') }}" alt="Dashboard Icon" style="width:30px; height:30px; margin-right:8px; vertical-align:middle;">
-                    </div>
-                    <h3>Total Trips</h3>
-                </div>
-                <div class="stat-body">
-                    <div class="stat-value">5,000</div>
-                    <div class="stat-change positive">
-                        <img src="{{ asset('images/trending_up.png') }}" alt="Trend Icon"> <span>20%</span>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="stat-card">
-                <div class="stat-header">
-                    <div class="stat-icon">
-                        <img src="{{ asset('images/pendingdash.png') }}" alt="Dashboard Icon" style="width:30px; height:30px; margin-right:8px; vertical-align:middle;">
-                    </div>
-                    <h3>Pending Trips</h3>
-                </div>
-                <div class="stat-body">
-                    <div class="stat-value">3,465</div>
-                    <div class="stat-change positive">
-                        <img src="{{ asset('images/trending_up.png') }}" alt="Trend Icon"> <span>20%</span>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="stat-card">
-                <div class="stat-header">
-                    <div class="stat-icon">
-                        <img src="{{ asset('images/caricon.png') }}" alt="Dashboard Icon" style="width:30px; height:30px; margin-right:8px; vertical-align:middle;">
-                    </div>
-                    <h3>Completed Trips</h3>
-                </div>
-                <div class="stat-body">
-                    <div class="stat-value">1,136</div>
-                    <div class="stat-change positive">
-                        <img src="{{ asset('images/trending_down.png') }}" alt="Trend Icon"> <span>20%</span>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="stat-card">
-                <div class="stat-header">
-                    <div class="stat-icon">
-                        <img src="{{ asset('images/companyicon.png') }}" alt="Dashboard Icon" style="width:30px; height:30px; margin-right:8px; vertical-align:middle;">
-                    </div>
-                    <h3>Companies</h3>
-                </div>
-                <div class="stat-body">
-                    <div class="stat-value">1,789</div>
-                    <div class="stat-change positive">
-                        <img src="{{ asset('images/trending_up.png') }}" alt="Trend Icon"> <span>20%</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-        
-        <div class="dashboard-grid">
-            <div class="chart-card">
-                <div class="chart-header">
-                    <div class="chart-title">Performance Status</div>
-                </div>
-            </div>
-        </div>
+        <button class="add-btn">+ Add Company</button>
     </div>
+
+    <!-- Table -->
+    <div class="table-wrapper">
+        <table class="companies-table">
+            <thead>
+                <tr>
+                    <th>Company Name</th>
+                    <th>Company Email</th>
+                    <th>Company Phone</th>
+                    <th>Company Address</th>
+                    <th style="text-align:center;">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Swiss Sense Inc.</td>
+                    <td>swissinc@gmail.com</td>
+                    <td>(+63) 9506794599</td>
+                    <td>Cebu City</td>
+                    <td class="action-buttons">
+                        <button class="btn view">👁</button>
+                        <button class="btn edit">✏</button>
+                        <button class="btn delete">🗑</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Swiss Sense Inc.</td>
+                    <td>swissinc@gmail.com</td>
+                    <td>(+63) 9506794599</td>
+                    <td>Cebu City</td>
+                    <td class="action-buttons">
+                        <button class="btn view">👁</button>
+                        <button class="btn edit">✏</button>
+                        <button class="btn delete">🗑</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination">
+        <button disabled>‹</button>
+        <button class="active">1</button>
+        <button>2</button>
+        <button>3</button>
+        <button>›</button>
+    </div>
+</div>
 
     <script>
         // Mobile menu toggle functionality

@@ -5,19 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="sidebar.css">
     <style>
-        :root {
-            --primary-color: #4361ee;
-            --secondary-color: #3a0ca3;
-            --success-color: #4cc9f0;
-            --warning-color: #f72585;
-            --light-bg: #f8f9fa;
-            --dark-text: #212529;
-            --light-text: #6c757d;
-            --border-color: #dee2e6;
-            --card-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-        }
-        
+        /* Rest of your CSS excluding the sidebar styles */
         * {
             margin: 0;
             padding: 0;
@@ -31,113 +21,6 @@
             display: flex;
             min-height: 100vh;
             position: relative;
-        }
-        
-        /* Mobile menu toggle */
-        .mobile-menu-toggle {
-            display: none;
-            position: fixed;
-            top: 15px;
-            left: 15px;
-            z-index: 1000;
-            background: var(--primary-color);
-            color: white;
-            width: 40px;
-            height: 40px;
-            border-radius: 5px;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
-        }
-        
-        .sidebar {
-            width: 240px;
-            background: #f5f7fb;
-            padding: 20px 0;
-            height: 100vh;
-            box-shadow: var(--card-shadow);
-            position: fixed;
-            overflow-y: auto;
-            transition: transform 0.3s ease;
-            z-index: 999;
-        }
-        
-        .logo {
-            padding: 0 20px 20px;
-            margin-bottom: 20px;
-        }
-        
-       .logo img {
-            width: 150px;
-            transform: scale(1.15);
-            transform-origin: center;
-        }
-        
-        .sidebar-section {
-            margin-bottom: 25px;
-            padding: 0 20px;
-        }
-        
-        .sidebar-section h4 {
-            font-size: 12px;
-            color: var(--light-text);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 10px;
-        }
-        
-     .sidebar-sectionn {
-    position: absolute;   /* position it relative to sidebar */
-    bottom: 25px;         /* stick 25px above bottom */
-    left: 0;
-    width: 100%;          /* span full sidebar width */
-    padding: 0 20px;
-}
-
-.sidebar-sectionn h4 {
-    font-size: 12px;
-    color: var(--light-text);
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    margin-bottom: 10px;
-}
-
-        
-        .sidebar-menu {
-            list-style: none;
-            color: #686868;
-            font-family: 'Poppins', sans-serif;
-            font-weight: normal;
-        }
-        
-        .sidebar-menu li {
-            padding: 12px 15px;
-            margin-bottom: 5px;
-            border-radius: 8px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            transition: all 0.3s;
-        }
-        
-        .sidebar-menu li:hover {
-            background-color: #9a979712;
-        }
-        
-        .sidebar-menu li.active {
-            color: #0a3360;
-        }
-        
-        .sidebar-menu li i {
-            margin-right: 10px;
-            font-size: 16px;
-            width: 20px;
-            text-align: center;
-        }
-        
-        .sidebar-menu li.logout {
-            color: var(--warning-color);
         }
         
         .main-content {
@@ -318,21 +201,40 @@
             gap: 15px;
         }
         
-            .history-icon {
+        .history-icon {
             width: 35.24px;
             height: 35.24px;
         }
+        
         .notification-icon {
-    width: 35.24px;
-    height: 35.24px;
-  cursor: pointer;
-    background-size: cover;
-    background-position: center;
-    transition: 0.3s;
-}
-
-.notification-icon:hover {
-    background-image: url("{{ asset('../images/notify.png') }}"); /* image when hover */
+            width: 35.24px;
+            height: 35.24px;
+            cursor: pointer;
+            background-size: cover;
+            background-position: center;
+            transition: 0.3s;
+        }
+        
+        .notification-icon:hover {
+            background-image: url("{{ asset('../icons/notify.png') }}");
+        }
+        /* Mobile Responsiveness for Sidebar */
+@media (max-width: 768px) {
+    .mobile-menu-toggle {
+        display: flex;
+    }
+    
+    .sidebar {
+        transform: translateX(-100%);
+    }
+    
+    .sidebar.active {
+        transform: translateX(0);
+    }
+    
+    .main-content {
+        margin-left: 0;
+    }
 }
         /* Mobile Responsiveness */
         @media (max-width: 1024px) {
@@ -347,20 +249,7 @@
         }
         
         @media (max-width: 768px) {
-            .mobile-menu-toggle {
-                display: flex;
-            }
-            
-            .sidebar {
-                transform: translateX(-100%);
-            }
-            
-            .sidebar.active {
-                transform: translateX(0);
-            }
-            
             .main-content {
-                margin-left: 0;
                 padding: 20px;
             }
             
@@ -431,15 +320,15 @@
         <i class="fas fa-bars"></i>
     </div>
     
-@include('AdminSidebar.dashboardsidebar  ')
+    @include('AdminSidebar.dashboardsidebar')
 
     <div class="main-content">
         <div class="top-icons">
             <div class="notification-icon">
-                <img src="{{ asset('images/notity.png') }}" alt="Notification Icon">
+                <img src="{{ asset('icons/notity.png') }}" alt="Notification Icon">
             </div>
             <div class="history-icon">
-                <img src="{{ asset('images/history.png') }}" alt="History Icon">
+                <img src="{{ asset('icons/history.png') }}" alt="History Icon">
             </div>
         </div>
         
@@ -449,14 +338,14 @@
             <div class="stat-card">
                 <div class="stat-header">
                     <div class="stat-icon">
-                        <img src="{{ asset('images/deliveryicon.png') }}" alt="Dashboard Icon" style="width:30px; height:30px; margin-right:8px; vertical-align:middle;">
+                        <img src="{{ asset('icons/deliveryicon.png') }}" alt="Dashboard Icon" style="width:30px; height:30px; margin-right:8px; vertical-align:middle;">
                     </div>
                     <h3>Total Trips</h3>
                 </div>
                 <div class="stat-body">
                     <div class="stat-value">5,000</div>
                     <div class="stat-change positive">
-                        <img src="{{ asset('images/trending_up.png') }}" alt="Trend Icon"> <span>20%</span>
+                        <img src="{{ asset('icons/trending_up.png') }}" alt="Trend Icon"> <span>20%</span>
                     </div>
                 </div>
             </div>
@@ -464,14 +353,14 @@
             <div class="stat-card">
                 <div class="stat-header">
                     <div class="stat-icon">
-                        <img src="{{ asset('images/pendingdash.png') }}" alt="Dashboard Icon" style="width:30px; height:30px; margin-right:8px; vertical-align:middle;">
+                        <img src="{{ asset('icons/pendingdash.png') }}" alt="Dashboard Icon" style="width:30px; height:30px; margin-right:8px; vertical-align:middle;">
                     </div>
                     <h3>Pending Trips</h3>
                 </div>
                 <div class="stat-body">
                     <div class="stat-value">3,465</div>
                     <div class="stat-change positive">
-                        <img src="{{ asset('images/trending_up.png') }}" alt="Trend Icon"> <span>20%</span>
+                        <img src="{{ asset('icons/trending_up.png') }}" alt="Trend Icon"> <span>20%</span>
                     </div>
                 </div>
             </div>
@@ -479,14 +368,14 @@
             <div class="stat-card">
                 <div class="stat-header">
                     <div class="stat-icon">
-                        <img src="{{ asset('images/caricon.png') }}" alt="Dashboard Icon" style="width:30px; height:30px; margin-right:8px; vertical-align:middle;">
+                        <img src="{{ asset('icons/caricon.png') }}" alt="Dashboard Icon" style="width:30px; height:30px; margin-right:8px; vertical-align:middle;">
                     </div>
                     <h3>Completed Trips</h3>
                 </div>
                 <div class="stat-body">
                     <div class="stat-value">1,136</div>
                     <div class="stat-change positive">
-                        <img src="{{ asset('images/trending_down.png') }}" alt="Trend Icon"> <span>20%</span>
+                        <img src="{{ asset('icons/trending_down.png') }}" alt="Trend Icon"> <span>20%</span>
                     </div>
                 </div>
             </div>
@@ -494,14 +383,14 @@
             <div class="stat-card">
                 <div class="stat-header">
                     <div class="stat-icon">
-                        <img src="{{ asset('images/companyicon.png') }}" alt="Dashboard Icon" style="width:30px; height:30px; margin-right:8px; vertical-align:middle;">
+                        <img src="{{ asset('icons/companyicon.png') }}" alt="Dashboard Icon" style="width:30px; height:30px; margin-right:8px; vertical-align:middle;">
                     </div>
                     <h3>Companies</h3>
                 </div>
                 <div class="stat-body">
                     <div class="stat-value">1,789</div>
                     <div class="stat-change positive">
-                        <img src="{{ asset('images/trending_up.png') }}" alt="Trend Icon"> <span>20%</span>
+                        <img src="{{ asset('icons/trending_up.png') }}" alt="Trend Icon"> <span>20%</span>
                     </div>
                 </div>
             </div>

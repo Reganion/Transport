@@ -6,14 +6,7 @@
     <title>Available Trips</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <style>
-        :root {
-            --primary-color: #4361ee;
-            --secondary-color: #3a0ca3;
-            --warning-color: #f72585;
-            --light-text: #6c757d;
-            --border-color: #dee2e6;
-            --card-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-        }
+
         
         * {
             margin: 0;
@@ -30,112 +23,7 @@
             position: relative;
         }
         
-        /* Mobile menu toggle */
-        .mobile-menu-toggle {
-            display: none;
-            position: fixed;
-            top: 15px;
-            left: 15px;
-            z-index: 1000;
-            background: var(--primary-color);
-            color: white;
-            width: 40px;
-            height: 40px;
-            border-radius: 5px;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
-        }
-        
-        .sidebar {
-            width: 240px;
-            background: #f5f7fb;
-            padding: 20px 0;
-            height: 100vh;
-            box-shadow: var(--card-shadow);
-            position: fixed;
-            overflow-y: auto;
-            transition: transform 0.3s ease;
-            z-index: 999;
-        }
-        
-        .logo {
-            padding: 0 20px 20px;
-            margin-bottom: 20px;
-        }
-        
-        .logo img {
-            width: 150px;
-            transform: scale(1.15);
-            transform-origin: center;
-        }
-        
-        .sidebar-section {
-            margin-bottom: 25px;
-            padding: 0 20px;
-        }
-        
-        .sidebar-section h4 {
-            font-size: 12px;
-            color: var(--light-text);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 10px;
-        }
-        
-       .sidebar-sectionn {
-    position: absolute;   /* position it relative to sidebar */
-    bottom: 25px;         /* stick 25px above bottom */
-    left: 0;
-    width: 100%;          /* span full sidebar width */
-    padding: 0 20px;
-}
 
-.sidebar-sectionn h4 {
-    font-size: 12px;
-    color: var(--light-text);
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    margin-bottom: 10px;
-}
-
-        
-        .sidebar-menu {
-            list-style: none;
-            color: #686868;
-            font-family: 'Poppins', sans-serif;
-            font-weight: normal;
-        }
-        
-        .sidebar-menu li {
-            padding: 12px 15px;
-            margin-bottom: 5px;
-            border-radius: 8px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            transition: all 0.3s;
-        }
-        
-        .sidebar-menu li:hover {
-            background-color: #9a979712;
-        }
-        
-        .sidebar-menu li.active {
-            color: #0a3360;
-        }
-        
-        .sidebar-menu li i {
-            margin-right: 10px;
-            font-size: 16px;
-            width: 20px;
-            text-align: center;
-        }
-        
-        .sidebar-menu li.logout {
-            color: var(--warning-color);
-        }
         
         .main-content {
             flex: 1;
@@ -168,6 +56,9 @@
             height: 35.24px;
             cursor: pointer;
         }
+        .notification-icon:hover {
+    background-image: url("{{ asset('../icons/notify.png') }}"); /* image when hover */
+}
 
         /* Stats container */
         .stats-container {
@@ -191,7 +82,7 @@
             border-radius: 12px;
             padding: 20px;
             width: 300px;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            
             position: relative; /* make it a positioning context */
     overflow: hidden;   /* prevent icon overflow */
         }
@@ -266,7 +157,7 @@
             border-radius: 12px;
             padding: 20px;
             width: 300px;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            
             position: relative; /* make it a positioning context */
     overflow: hidden;   /* prevent icon overflow */
         }
@@ -341,7 +232,7 @@
             border-radius: 12px;
             padding: 20px;
             width: 300px;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            
             position: relative; /* make it a positioning context */
     overflow: hidden;   /* prevent icon overflow */
         }
@@ -456,7 +347,7 @@
         .companies-table th,
         .companies-table td {
             padding: 12px;
-            text-align: left;
+            text-align: center;
         }
 
         .companies-table tbody tr {
@@ -659,10 +550,10 @@ th {
     <div class="main-content">
         <div class="top-icons">
             <div class="notification-icon">
-                <img src="{{ asset('images/notity.png') }}" alt="Notification Icon">
+                <img src="{{ asset('icons/notity.png') }}" alt="Notification Icon">
             </div>
             <div class="history-icon">
-                <img src="{{ asset('images/history.png') }}" alt="History Icon">
+                <img src="{{ asset('icons/history.png') }}" alt="History Icon">
             </div>
         </div>
 
@@ -673,21 +564,21 @@ th {
                 <div class="stat-card custom">
                     <div class="stat-header">
                         <div style="display:flex; align-items:center;">
-                            <img src="{{ asset('images/deliveryiconb.png') }}" alt="Dashboard Icon" style="width:24px; height:24px; margin-right:8px;">
+                            <img src="{{ asset('icons/deliveryiconb.png') }}" alt="Dashboard Icon" style="width:24px; height:24px; margin-right:8px;">
                             <h3>Total Trips</h3>
                         </div>
-                        <img src="{{ asset('images/deliveryicond.png') }}" alt="Truck Icon" class="truck-icon">
+                        <img src="{{ asset('icons/deliveryicond.png') }}" alt="Truck Icon" class="truck-icon">
                     </div>
                     <div class="stat-body">
                         <div class="stat-value">5,000</div>
                     </div>
                     <div class="stat-footer">
                         <div>
-                            <img src="{{ asset('images/location_icon.png') }}" alt="Location Icon">
+                            <img src="{{ asset('icons/location_icon.png') }}" alt="Location Icon">
                             300.00 miles
                         </div>
                         <div>
-                            <img src="{{ asset('images/dollar_icon.png') }}" alt="Dollar Icon">
+                            <img src="{{ asset('icons/dollar_icon.png') }}" alt="Dollar Icon">
                             $ 5000
                         </div>
                     </div>
@@ -696,22 +587,22 @@ th {
                 <div class="stat-card completed">
                     <div class="stat-header">
                         <div style="display:flex; align-items:center;">
-                            <img src="{{ asset('images/dryiconb.png') }}" alt="Dashboard Icon" style="width:24px; height:24px; margin-right:8px;">
+                            <img src="{{ asset('icons/dryiconb.png') }}" alt="Dashboard Icon" style="width:24px; height:24px; margin-right:8px;">
                             <h3>Dry Deliveries</h3>
                         </div>
-                        <img src="{{ asset('images/dryicon.png') }}" alt="Truck Icon" class="truck-icon">
+                        <img src="{{ asset('icons/dryicon.png') }}" alt="Truck Icon" class="truck-icon">
                     </div>
                     <div class="stat-body">
-                        <div class="stat-value">3,250</div>
+                        <div class="stat-value">1,000</div>
                     </div>
                     <div class="stat-footer">
                         <div>
-                            <img src="{{ asset('images/location_icon.png') }}" alt="Location Icon">
+                            <img src="{{ asset('icons/location_icon.png') }}" alt="Location Icon">
                             195.00 miles
                         </div>
                         <div>
-                            <img src="{{ asset('images/dollar_icon.png') }}" alt="Dollar Icon">
-                            $ 3250
+                            <img src="{{ asset('icons/dollar_icon.png') }}" alt="Dollar Icon">
+                            $ 1,000
                         </div>
                     </div>
                 </div>
@@ -719,22 +610,22 @@ th {
                 <div class="stat-card chilled">
                     <div class="stat-header">
                         <div style="display:flex; align-items:center;">
-                            <img src="{{ asset('images/chillediconb.png') }}" alt="Dashboard Icon" style="width:24px; height:24px; margin-right:8px;">
+                            <img src="{{ asset('icons/chillediconb.png') }}" alt="Dashboard Icon" style="width:24px; height:24px; margin-right:8px;">
                             <h3>Chilled Deliveries</h3>
                         </div>
-                        <img src="{{ asset('images/chilledicon.png') }}" alt="Truck Icon" class="truck-icon">
+                        <img src="{{ asset('icons/chilledicon.png') }}" alt="Truck Icon" class="truck-icon">
                     </div>
                     <div class="stat-body">
-                        <div class="stat-value">750</div>
+                        <div class="stat-value">1,000</div>
                     </div>
                     <div class="stat-footer">
                         <div>
-                            <img src="{{ asset('images/location_icon.png') }}" alt="Location Icon">
+                            <img src="{{ asset('icons/location_icon.png') }}" alt="Location Icon">
                             45.00 miles
                         </div>
                         <div>
-                            <img src="{{ asset('images/dollar_icon.png') }}" alt="Dollar Icon">
-                            $ 750
+                            <img src="{{ asset('icons/dollar_icon.png') }}" alt="Dollar Icon">
+                            $ 1,000
                         </div>
                     </div>
                 </div>
